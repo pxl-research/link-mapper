@@ -1,0 +1,71 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: stilkin
+ * Date: 2/22/18
+ * Time: 16:21
+ */
+
+require_once('./db/Dal.php');
+require_once('./db/DaoBase.php');
+require_once('./constants.php');
+
+$request = explode('/', trim($_SERVER['PATH_INFO'], '/'));
+
+$paramCount = count($request);
+
+if ($paramCount < 1) {
+    // TODO: list url's ?
+    die();
+}
+
+// at least 1 parameter
+$name = $request[0];
+
+// get from db
+$dal = new Dal();
+$whereArgs = array(Tables::NAME => base64_encode($name));
+$result = $dal->get(Menu::class, Tables::T_MENUS, null, $whereArgs);
+
+if (!isset($result) || count($result) < 1) {
+    // no result -> save and redirect to edit mode
+
+    $menu = new Menu();
+    $menu->{Tables::ID} = uniqid('', true);;
+    $menu->{Tables::NAME} = $name;
+    $result = $dal->add(Tables::T_MENUS, $menu);
+
+    if ($result >= 1) {
+        $edit_uri = BASE_URL . $name . '/' . EDIT;
+        header('Location: ' . $edit_uri);
+        exit();
+    } else {
+        echo 'Could not store menu: ' . $dal->getError();
+    }
+} elseif (isset($result) && count($result) > 0) {
+    // an entry exists -> get link list
+    $id = $result[0]->{Tables::ID};
+    $whereArgs = array(Tables::MENU_ID => base64_encode($id));
+    $result = $dal->get(Linkset::class, Tables::T_MENU_LINKS, null, $whereArgs);
+}
+
+
+if ($paramCount > 1) {
+    $operator = $request[1];
+
+    // execute operation on link list
+
+    if (EDIT === $operator) { // EDIT
+        // allow edit of qr mapping through db
+        include_once('editform.php');
+    }
+} else { // display info
+
+    print_r($result);
+}
+
+echo 'TODO: create site';
+
+// copy url redirect from qr system?
+// show 10 form fields for links?
+// store user type (for display) in session/cookie?
