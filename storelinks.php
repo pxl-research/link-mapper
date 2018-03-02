@@ -15,12 +15,13 @@ echo '<pre>';
 //print_r($_REQUEST);
 echo '</pre>';
 
-if (isset($_REQUEST[LINKS]) && isset($_REQUEST[LINK_IDS]) && isset($_REQUEST[Tables::MENU_ID])) {
+if (isset($_REQUEST[LINKS]) && isset($_REQUEST[LINK_IDS]) && isset($_REQUEST[TITLES]) && isset($_REQUEST[Tables::MENU_ID])) {
     $dal = new Dal();
 
     $menu_id = $_REQUEST[Tables::MENU_ID];
     $links = $_REQUEST[LINKS];
     $ids = $_REQUEST[LINK_IDS];
+    $titles = $_REQUEST[TITLES];
     $count = 0;
 
     for ($l = 0; $l < count($links); $l++) {
@@ -30,6 +31,9 @@ if (isset($_REQUEST[LINKS]) && isset($_REQUEST[LINK_IDS]) && isset($_REQUEST[Tab
                 $link->{Tables::ID} = $ids[$l];
             } else {
                 $link->{Tables::ID} = uniqid('', true);
+            }
+            if(isset($titles[$l]) && !empty($titles[$l])) {
+                $link->{Tables::TITLE} = $titles[$l];
             }
             $link->{Tables::MENU_ID} = $menu_id;
             $link->{Tables::LINK_URI} = $links[$l];

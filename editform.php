@@ -12,44 +12,69 @@
 
         input {
             width: 20%;
+            margin-bottom: 5px;
         }
 
         label {
-            display: block;
-            width: 15%;
+            display: inline-block;
+            min-width: 5%;
         }
+
+        .blue {
+            color: lightblue;
+        }
+
+        div {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
     </style>
 </head>
 <body>
-<h3>Edit mapping</h3>
+<h3>Edit link list for url: <span class="blue"><?php echo $name; ?></span></h3>
 <form name="edit" method="post" action="https://y.pxl.be/linkm/storelinks.php">
-    <label for="local_uri">Local url name</label>
-    <input type="text" name="local_uri" readonly="readonly" value="<?php echo $name; ?>"/> <br/>
-    <br/>
-
     <?php
-    $count = 10;
+    $count = 5;
     if (isset($linksets)) {
         $count += count($linksets);
     }
 
     for ($i = 0; $i < $count; $i++) {
-        $label = '<label for="target_uri">Link ' . $i . '</label>';
-        $input = '<input type="text" name="links[]" ';
+        $html = '<div>';
+
+        // title input
+        $label = '<label for="title">Title ' . ($i+1) . '</label>';
+        $input = '<input type="text" name="titles[]" ';
+        if(isset($linksets) && isset($linksets[$i])){
+            $input .= 'value="' . $linksets[$i]->{Tables::TITLE} . '" ';
+        }
+        $input .= '/> <br/>';
+
+        $html .= $label . PHP_EOL;
+        $html .= $input . PHP_EOL;
+
+        // url input
+        $label = '<label for="target_uri">Link ' . ($i+1) . '</label>';
+        $input = '<input type="url" name="links[]" ';
         if(isset($linksets) && isset($linksets[$i])){
             $input .= 'value="' . $linksets[$i]->{Tables::LINK_URI} . '" ';
         }
-        $input .= '/> <br/><br/>';
+        $input .= '/> <br/>';
 
+        $html .= $label . PHP_EOL;
+        $html .= $input . PHP_EOL;
+
+        // id hidden input
         $hidden = '<input type="hidden" name="ids[]" ';
         if(isset($linksets) && isset($linksets[$i])){
             $hidden .= 'value="' . $linksets[$i]->{Tables::ID} . '" ';
         }
         $hidden .= '/>';
+        $html .= $hidden . PHP_EOL;
 
-        echo $label . PHP_EOL;
-        echo $input . PHP_EOL;
-        echo $hidden . PHP_EOL;
+        $html .= '</div>';
+        echo $html;
     }
     ?>
     <input type="hidden" name="menu_id" value="<?php echo $id; ?>"/>

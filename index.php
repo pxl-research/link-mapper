@@ -51,6 +51,7 @@ if (!isset($result) || count($result) < 1) {
     $linksets = $result;
 }
 
+//print_r($linksets); // debug
 
 if ($paramCount > 1) {
     $operator = $request[1];
@@ -58,8 +59,6 @@ if ($paramCount > 1) {
     // execute operation on link list
 
     if (EDIT === $operator) { // EDIT
-//        print_r($linksets);
-
         // allow edit of qr mapping through db
         include_once('editform.php');
     }
@@ -68,11 +67,22 @@ if ($paramCount > 1) {
     echo '<ul>' . PHP_EOL;
     for ($l = 0; $l < count($linksets); $l++) {
         if (isset($linksets[$l])) {
-            $link = '<li>';
-            $link .= '<a href="' . $linksets[$l]->{Tables::LINK_URI} . '">'
-                . $linksets[$l]->{Tables::LINK_URI} . '</a>'; // TODO: titles
-            $link .= '</li>';
-            echo $link;
+            $link = $linksets[$l];
+
+            $html = '<li>';
+            $html .= '<a href="' . $link->{Tables::LINK_URI} . '">';
+
+            $title = $link->{Tables::TITLE};
+            if (!empty($title)) {
+                $html .= $link->{Tables::TITLE};
+            } else {
+                $html .= $link->{Tables::LINK_URI};
+            }
+
+            $html .= '</a>';
+            $html .= '</li>';
+
+            echo $html;
         } else {
             echo 'nope';
         }
