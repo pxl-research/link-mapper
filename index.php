@@ -1,3 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit link Mapping</title>
+    <!-- https://milligram.io/ -->
+    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Roboto:300,300italic,700,700italic">
+    <link rel="stylesheet" href="//cdn.rawgit.com/necolas/normalize.css/master/normalize.css">
+    <link rel="stylesheet" href="//cdn.rawgit.com/milligram/milligram/master/dist/milligram.min.css">
+
+    <style>
+        body {
+            margin: 20px;
+        }
+
+        div {
+            margin-bottom: 30px;
+        }
+
+        .blue {
+            color: lightblue;
+        }
+    </style>
+</head>
+<body>
 <?php
 /**
  * Created by PhpStorm.
@@ -91,7 +116,7 @@ if ($paramCount > 1) {
 
 }
 
-
-// copy url redirect from qr system?
-// show 10 form fields for links?
-// store user type (for display) in session/cookie?
+// TODO: store user type (for display) in session/cookie?
+?>
+</body>
+</html>

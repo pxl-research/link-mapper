@@ -3,32 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <title>Edit link Mapping</title>
+    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Roboto:300,300italic,700,700italic">
+    <link rel="stylesheet" href="//cdn.rawgit.com/necolas/normalize.css/master/normalize.css">
+    <link rel="stylesheet" href="//cdn.rawgit.com/milligram/milligram/master/dist/milligram.min.css">
+
     <style>
         body {
-            background-color: darkgrey;
-            color: white;
-            font-family: sans-serif;
+            margin: 20px;
         }
 
-        input {
-            width: 20%;
-            margin-bottom: 5px;
-        }
-
-        label {
-            display: inline-block;
-            min-width: 5%;
+        div {
+            margin-bottom: 30px;
         }
 
         .blue {
             color: lightblue;
         }
-
-        div {
-            width: 100%;
-            margin-bottom: 10px;
-        }
-
     </style>
 </head>
 <body>
@@ -49,7 +39,7 @@
         if(isset($linksets) && isset($linksets[$i])){
             $input .= 'value="' . $linksets[$i]->{Tables::TITLE} . '" ';
         }
-        $input .= '/> <br/>';
+        $input .= '/>';
 
         $html .= $label . PHP_EOL;
         $html .= $input . PHP_EOL;
@@ -60,7 +50,7 @@
         if(isset($linksets) && isset($linksets[$i])){
             $input .= 'value="' . $linksets[$i]->{Tables::LINK_URI} . '" ';
         }
-        $input .= '/> <br/>';
+        $input .= '/>';
 
         $html .= $label . PHP_EOL;
         $html .= $input . PHP_EOL;
