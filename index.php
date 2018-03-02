@@ -12,111 +12,117 @@
         body {
             margin: 20px;
         }
-
-        div {
-            margin-bottom: 30px;
+        .content {
+            width: 500px;
+            margin: auto;
         }
 
-        .blue {
-            color: lightblue;
+        .highlight {
+            color: darkorchid;
+        }
+
+        .subset {
+            margin-bottom: 30px;
         }
     </style>
 </head>
 <body>
-<?php
-/**
- * Created by PhpStorm.
- * User: stilkin
- * Date: 2/22/18
- * Time: 16:21
- */
+<div class="content">
+    <?php
+    /**
+     * Created by PhpStorm.
+     * User: stilkin
+     * Date: 2/22/18
+     * Time: 16:21
+     */
 
-require_once('./db/Dal.php');
-require_once('./db/DaoBase.php');
-require_once('./constants.php');
+    require_once('./db/Dal.php');
+    require_once('./db/DaoBase.php');
+    require_once('./constants.php');
 
-$request = explode('/', trim($_SERVER['PATH_INFO'], '/'));
+    $request = explode('/', trim($_SERVER['PATH_INFO'], '/'));
 
-$paramCount = count($request);
+    $paramCount = count($request);
 
-if ($paramCount < 1) {
-    // TODO: list url's ?
-    die();
-}
-
-// at least 1 parameter
-$name = $request[0];
-
-// get from db
-$dal = new Dal();
-$whereArgs = array(Tables::NAME => base64_encode($name));
-$result = $dal->get(Menu::class, Tables::T_MENUS, null, $whereArgs);
-
-if (!isset($result) || count($result) < 1) {
-    // no result -> save and redirect to edit mode
-
-    $menu = new Menu();
-    $menu->{Tables::ID} = uniqid('', true);
-    $menu->{Tables::NAME} = $name;
-    $result = $dal->add(Tables::T_MENUS, $menu);
-
-    if ($result >= 1) {
-        $edit_uri = BASE_URL . $name . '/' . EDIT;
-        header('Location: ' . $edit_uri);
-        exit();
-    } else {
-        echo 'Could not store menu: ' . $dal->getError();
+    if ($paramCount < 1) {
+        // TODO: list url's ?
+        die();
     }
-} elseif (isset($result) && count($result) > 0) {
-    // an entry exists -> get link list
-    $id = $result[0]->{Tables::ID};
-    $whereArgs = array(Tables::MENU_ID => base64_encode($id));
-    $result = $dal->get(Link::class, Tables::T_MENU_LINKS, null, $whereArgs);
 
-    $linksets = $result;
-}
+    // at least 1 parameter
+    $name = $request[0];
 
-//print_r($linksets); // debug
+    // get from db
+    $dal = new Dal();
+    $whereArgs = array(Tables::NAME => base64_encode($name));
+    $result = $dal->get(Menu::class, Tables::T_MENUS, null, $whereArgs);
 
-if ($paramCount > 1) {
-    $operator = $request[1];
+    if (!isset($result) || count($result) < 1) {
+        // no result -> save and redirect to edit mode
 
-    // execute operation on link list
+        $menu = new Menu();
+        $menu->{Tables::ID} = uniqid('', true);
+        $menu->{Tables::NAME} = $name;
+        $result = $dal->add(Tables::T_MENUS, $menu);
 
-    if (EDIT === $operator) { // EDIT
-        // allow edit of qr mapping through db
-        include_once('editform.php');
-    }
-} else { // display info
-
-    echo '<ul>' . PHP_EOL;
-    for ($l = 0; $l < count($linksets); $l++) {
-        if (isset($linksets[$l])) {
-            $link = $linksets[$l];
-
-            $html = '<li>';
-            $html .= '<a href="' . $link->{Tables::LINK_URI} . '">';
-
-            $title = $link->{Tables::TITLE};
-            if (!empty($title)) {
-                $html .= $link->{Tables::TITLE};
-            } else {
-                $html .= $link->{Tables::LINK_URI};
-            }
-
-            $html .= '</a>';
-            $html .= '</li>';
-
-            echo $html;
+        if ($result >= 1) {
+            $edit_uri = BASE_URL . $name . '/' . EDIT;
+            header('Location: ' . $edit_uri);
+            exit();
         } else {
-            echo 'nope';
+            echo 'Could not store menu: ' . $dal->getError();
         }
+    } elseif (isset($result) && count($result) > 0) {
+        // an entry exists -> get link list
+        $id = $result[0]->{Tables::ID};
+        $whereArgs = array(Tables::MENU_ID => base64_encode($id));
+        $result = $dal->get(Link::class, Tables::T_MENU_LINKS, null, $whereArgs);
+
+        $linksets = $result;
     }
-    echo '</ul>' . PHP_EOL;
 
-}
+    //print_r($linksets); // debug
 
-// TODO: store user type (for display) in session/cookie?
-?>
+    if ($paramCount > 1) {
+        $operator = $request[1];
+
+        // execute operation on link list
+
+        if (EDIT === $operator) { // EDIT
+            // allow edit of qr mapping through db
+            include_once('editform.php');
+        }
+    } else { // display info
+
+        echo '<ul>' . PHP_EOL;
+        for ($l = 0; $l < count($linksets); $l++) {
+            if (isset($linksets[$l])) {
+                $link = $linksets[$l];
+
+                $html = '<li>';
+                $html .= '<a href="' . $link->{Tables::LINK_URI} . '">';
+
+                $title = $link->{Tables::TITLE};
+                if (!empty($title)) {
+                    $html .= $link->{Tables::TITLE};
+                } else {
+                    $html .= $link->{Tables::LINK_URI};
+                }
+
+                $html .= '</a>';
+                $html .= '</li>';
+
+                echo $html;
+            } else {
+                echo 'nope';
+            }
+        }
+        echo '</ul>' . PHP_EOL;
+
+    }
+
+    // TODO: store user type (for display) in session/cookie?
+    ?>
+</div>
 </body>
 </html>
