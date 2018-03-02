@@ -46,7 +46,9 @@ if (!isset($result) || count($result) < 1) {
     // an entry exists -> get link list
     $id = $result[0]->{Tables::ID};
     $whereArgs = array(Tables::MENU_ID => base64_encode($id));
-    $result = $dal->get(Linkset::class, Tables::T_MENU_LINKS, null, $whereArgs);
+    $result = $dal->get(Link::class, Tables::T_MENU_LINKS, null, $whereArgs);
+
+    $linksets = $result;
 }
 
 
@@ -61,10 +63,24 @@ if ($paramCount > 1) {
     }
 } else { // display info
 
-    print_r($result);
+    echo 'COUNT: ' . count($linksets);
+
+    echo '<ul>' . PHP_EOL;
+    for ($l = 0; $l < count($linksets); $l++) {
+        if (isset($linksets[$l])) {
+            $link = '<li>';
+            $link .= '<a href="' . $linksets[$l]->{Tables::LINK_URI} . '">'
+                . $linksets[$l]->{Tables::LINK_URI} . '</a>'; // TODO: titles
+            $link .= '</li>';
+            echo $link;
+        } else {
+            echo 'nope';
+        }
+    }
+    echo '</ul>' . PHP_EOL;
+
 }
 
-echo 'TODO: create site';
 
 // copy url redirect from qr system?
 // show 10 form fields for links?

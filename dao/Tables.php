@@ -13,8 +13,12 @@ class Tables
     const T_MENUS = 'menus';
     const T_MENU_LINKS = 'menu_links';
 
-    // columns in menu_links table
+    // columns in categories / menus table
+    const ID = 'id';
     const NAME = 'name';
+
+    // columns in menu_links table
+    const MENU_ID = 'menu_id';
     const CATEGORY_ID = 'category_id';
     const LINK_URI = 'link';
     const TITLE = 'title';

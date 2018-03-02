@@ -8,4 +8,4 @@
 
 define('BASE_URL', 'https://y.pxl.be/lnk/', true);
 define('EDIT', 'edit', true);
-//define('LIST', 'print', true);
+define('LINKS', 'links', true);
