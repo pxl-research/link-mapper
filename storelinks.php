@@ -11,19 +11,27 @@ require_once('./db/Dal.php');
 require_once('./db/DaoBase.php');
 require_once('./dao/Tables.php');
 
-print_r($_REQUEST);
+echo '<pre>';
+//print_r($_REQUEST);
+echo '</pre>';
 
-if (isset($_REQUEST[LINKS]) && isset($_REQUEST[Tables::MENU_ID])) {
+if (isset($_REQUEST[LINKS]) && isset($_REQUEST[LINK_IDS]) && isset($_REQUEST[Tables::MENU_ID])) {
     $dal = new Dal();
 
-    $id = $_REQUEST[Tables::MENU_ID];
+    $menu_id = $_REQUEST[Tables::MENU_ID];
     $links = $_REQUEST[LINKS];
+    $ids = $_REQUEST[LINK_IDS];
     $count = 0;
 
     for ($l = 0; $l < count($links); $l++) {
         if (isset($links[$l]) && !empty($links[$l])) {
             $link = new Link();
-            $link->{Tables::MENU_ID} = $id;
+            if(isset($ids[$l]) && !empty($ids[$l])) {
+                $link->{Tables::ID} = $ids[$l];
+            } else {
+                $link->{Tables::ID} = uniqid('', true);
+            }
+            $link->{Tables::MENU_ID} = $menu_id;
             $link->{Tables::LINK_URI} = $links[$l];
             $result = $dal->add(Tables::T_MENU_LINKS, $link); // TODO: add ids for updates?
 

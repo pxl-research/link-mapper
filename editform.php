@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Edit QR Mapping</title>
+    <title>Edit link Mapping</title>
     <style>
         body {
             background-color: darkgrey;
@@ -35,13 +35,21 @@
 
     for ($i = 0; $i < $count; $i++) {
         $label = '<label for="target_uri">Link ' . $i . '</label>';
-        $input = '<input type="text" name="links[]" value="';
+        $input = '<input type="text" name="links[]" ';
         if(isset($linksets) && isset($linksets[$i])){
-            $input .= $linksets[$i]->{Tables::LINK_URI};
+            $input .= 'value="' . $linksets[$i]->{Tables::LINK_URI} . '" ';
         }
-        $input .= '"/> <br/><br/>';
+        $input .= '/> <br/><br/>';
+
+        $hidden = '<input type="hidden" name="ids[]" ';
+        if(isset($linksets) && isset($linksets[$i])){
+            $hidden .= 'value="' . $linksets[$i]->{Tables::ID} . '" ';
+        }
+        $hidden .= '/>';
+
         echo $label . PHP_EOL;
         echo $input . PHP_EOL;
+        echo $hidden . PHP_EOL;
     }
     ?>
     <input type="hidden" name="menu_id" value="<?php echo $id; ?>"/>

@@ -31,7 +31,7 @@ if (!isset($result) || count($result) < 1) {
     // no result -> save and redirect to edit mode
 
     $menu = new Menu();
-    $menu->{Tables::ID} = uniqid('', true);;
+    $menu->{Tables::ID} = uniqid('', true);
     $menu->{Tables::NAME} = $name;
     $result = $dal->add(Tables::T_MENUS, $menu);
 
@@ -58,12 +58,12 @@ if ($paramCount > 1) {
     // execute operation on link list
 
     if (EDIT === $operator) { // EDIT
+//        print_r($linksets);
+
         // allow edit of qr mapping through db
         include_once('editform.php');
     }
 } else { // display info
-
-    echo 'COUNT: ' . count($linksets);
 
     echo '<ul>' . PHP_EOL;
     for ($l = 0; $l < count($linksets); $l++) {

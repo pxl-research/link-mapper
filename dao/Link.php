@@ -10,7 +10,7 @@ class Link extends DaoBase
 {
     public function __construct()
     {
-        array_push($this->low_enc, Tables::MENU_ID, Tables::CATEGORY_ID );
+        array_push($this->low_enc, Tables::ID, Tables::MENU_ID, Tables::CATEGORY_ID);
         array_push($this->high_enc, Tables::LINK_URI, Tables::TITLE);
     }
 }
