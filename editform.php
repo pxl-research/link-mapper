@@ -2,6 +2,13 @@
 <fieldset>
     <form name="edit" method="post" action="https://y.pxl.be/linkm/storelinks.php">
         <?php
+
+        $categories = array();
+        if (!isset($dal) || $dal === null) {
+            $dal = new Dal();
+        }
+        $categories = $dal->get(Category::class, Tables::T_CATEGORIES);
+
         $count = 5;
         if (isset($linksets)) {
             $count += count($linksets);
@@ -12,7 +19,7 @@
 
             // title input
             $label = '<label for="title">Title ' . ($i + 1) . '</label>';
-            $input = '<input type="text" name="titles[]" ';
+            $input = '<input type="text" id="title" name="titles[]" ';
             if (isset($linksets) && isset($linksets[$i])) {
                 $input .= 'value="' . $linksets[$i]->{Tables::TITLE} . '" ';
             }
@@ -23,7 +30,7 @@
 
             // url input
             $label = '<label for="target_uri">Link ' . ($i + 1) . '</label>';
-            $input = '<input type="url" name="links[]" ';
+            $input = '<input type="url" id="target_uri" name="links[]" ';
             if (isset($linksets) && isset($linksets[$i])) {
                 $input .= 'value="' . $linksets[$i]->{Tables::LINK_URI} . '" ';
             }
@@ -31,6 +38,23 @@
 
             $html .= $label . PHP_EOL;
             $html .= $input . PHP_EOL;
+
+            if (count($categories) > 0) {
+                $label = '<label for="category">Category of ' . ($i + 1) . '</label>';
+                $input = '<select name="categories[]" id="category">';
+                foreach ($categories as $category) {
+                    $input .= '<option value="' . $category->{Tables::ID} . '" ';
+                    if (isset($linksets) && isset($linksets[$i]) && $linksets[$i]->{Tables::CATEGORY_ID} === $category->{Tables::ID}) {
+                        $input .= 'selected="selected" ';
+                    }
+                    $input .= '">' . $category->{Tables::NAME};
+                    $input .= '</option>';
+                }
+                $input .= '</select>';
+
+                $html .= $label . PHP_EOL;
+                $html .= $input . PHP_EOL;
+            }
 
             // id hidden input
             $hidden = '<input type="hidden" name="ids[]" ';

@@ -46,7 +46,6 @@
     require_once('./dao/Tables.php');
 
     $dal = new Dal();
-
     $categories = $dal->get(Category::class, Tables::T_CATEGORIES);
 
     if(count($categories) < 1) {
