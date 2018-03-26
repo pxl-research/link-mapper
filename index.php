@@ -13,6 +13,7 @@
         body {
             margin: 20px;
         }
+
         .content {
             width: 500px;
             margin: auto;
@@ -26,6 +27,7 @@
             margin-bottom: 30px;
         }
     </style>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/all.css" integrity="sha384-3AB7yXWz4OeoZcPbieVW64vVXEwADiYyAEhwilzWsLw+9FgqpyjjStpPnpBO8o8S" crossorigin="anonymous">
 </head>
 <body>
 <div class="content">
@@ -94,6 +96,11 @@
             include_once('editform.php');
         }
     } else { // display info
+        $categories = $dal->get(Category::class, Tables::T_CATEGORIES);
+        $catMap = array();
+        foreach ($categories as $category) {
+            $catMap[$category->{Tables::ID}] = $category->{Tables::NAME};
+        }
 
         echo '<ul>' . PHP_EOL;
         for ($l = 0; $l < count($linksets); $l++) {
@@ -102,12 +109,20 @@
 
                 $html = '<li>';
                 $html .= '<a href="' . $link->{Tables::LINK_URI} . '">';
-
                 $title = $link->{Tables::TITLE};
                 if (!empty($title)) {
                     $html .= $link->{Tables::TITLE};
                 } else {
                     $html .= $link->{Tables::LINK_URI};
+                }
+
+                // TODO: add category icon
+                $cat_id = $link->{Tables::CATEGORY_ID};
+                if (isset($cat_id) && !empty($cat_id)) {
+                    $catName = $catMap[$cat_id];
+                    if (!empty($catName)) {
+                        $html .= ' <i class="fa fa-info-circle" title="' . $catName . '"></i>';
+                    }
                 }
 
                 $html .= '</a>';
