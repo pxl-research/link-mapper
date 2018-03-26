@@ -28,7 +28,7 @@ class Dal
         }
     }
 
-    public function get($type, $table, $columns, $where)
+    public function get($type, $table, $columns = null, $where = null)
     { // TODO: get type from mapping or smth
         $db_results = $this->db->get($table, $columns, $where);
         $objects = array();
