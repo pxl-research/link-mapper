@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Edit link Mapping</title>
+    <title>PXL Link Mapping</title>
 
     <!-- https://milligram.io/ -->
     <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Roboto:300,300italic,700,700italic">
@@ -99,7 +99,7 @@
         $categories = $dal->get(Category::class, Tables::T_CATEGORIES);
         $catMap = array();
         foreach ($categories as $category) {
-            $catMap[$category->{Tables::ID}] = $category->{Tables::NAME};
+            $catMap[$category->{Tables::ID}] = $category;
         }
 
         echo '<ul>' . PHP_EOL;
@@ -109,20 +109,23 @@
 
                 $html = '<li>';
                 $html .= '<a href="' . $link->{Tables::LINK_URI} . '">';
+
+                // TODO: add category icon
+                $cat_id = $link->{Tables::CATEGORY_ID};
+                if (isset($cat_id) && !empty($cat_id)) {
+                    $category = $catMap[$cat_id];
+                    $catName = $category->{Tables::NAME};
+                    $catIcon = $category->{Tables::ICON};
+                    if (!empty($catName)) {
+                        $html .= ' <i class="'. $catIcon .'" title="' . $catName . '">&nbsp;</i>';
+                    }
+                }
+
                 $title = $link->{Tables::TITLE};
                 if (!empty($title)) {
                     $html .= $link->{Tables::TITLE};
                 } else {
                     $html .= $link->{Tables::LINK_URI};
-                }
-
-                // TODO: add category icon
-                $cat_id = $link->{Tables::CATEGORY_ID};
-                if (isset($cat_id) && !empty($cat_id)) {
-                    $catName = $catMap[$cat_id];
-                    if (!empty($catName)) {
-                        $html .= ' <i class="fa fa-info-circle" title="' . $catName . '"></i>';
-                    }
                 }
 
                 $html .= '</a>';

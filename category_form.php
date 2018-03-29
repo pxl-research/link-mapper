@@ -27,6 +27,8 @@
             margin-bottom: 30px;
         }
     </style>
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/all.css" integrity="sha384-3AB7yXWz4OeoZcPbieVW64vVXEwADiYyAEhwilzWsLw+9FgqpyjjStpPnpBO8o8S" crossorigin="anonymous">
 </head>
 <body>
 <div class="content">
@@ -54,8 +56,13 @@
 
     $html = '<ul>';
     foreach ($categories as $category) {
+        $name = $category->{Tables::NAME};
+        $icon = $category->{Tables::ICON};
         $html .= '<li>';
-        $html .= $category->{Tables::NAME};
+        if(!empty($icon)) {
+            $html .= ' <i class="'. $icon .'" title="' . $name . '">&nbsp;</i>';
+        }
+        $html .= $name;
         $html .= '</li>';
     }
     $html .= '</ul>';
@@ -67,6 +74,8 @@
         <form name="edit" method="post" action="https://y.pxl.be/linkm/storecat.php">
             <label for="name">Name</label>
             <input type="text" name="name" placeholder="Enter category here..."/>
+            <label for="name">Name</label>
+            <input type="text" name="icon" placeholder="Enter font-awesome icon name here..."/>
             <input type="submit" name="submit" value="Save"/>
         </form>
     </fieldset>

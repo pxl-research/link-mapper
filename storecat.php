@@ -20,6 +20,12 @@ if (isset($_REQUEST[NAME]) && !empty($_REQUEST[NAME])) {
     $category->{Tables::ID} = uniqid('', true);
     $category->{Tables::NAME} = $name;
 
+    if(isset($_REQUEST[ICON])) {
+        $icon = $_REQUEST[ICON];
+        $category->{Tables::ICON} = $icon;
+    }
+
+    // store in db
     $result = $dal->add(Tables::T_CATEGORIES, $category);
 
     if ($result >= 0) {
