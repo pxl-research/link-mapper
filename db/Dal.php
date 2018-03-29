@@ -21,11 +21,7 @@ class Dal
     {
         $db_obj = $obj->toArray();
         $newId = $this->db->insert($table, $db_obj);
-        if ($newId < 0) {
-            return false;
-        } else {
-            return true;
-        }
+        return ($newId >= 0);
     }
 
     public function get($type, $table, $columns = null, $where = null)

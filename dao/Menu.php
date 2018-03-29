@@ -13,6 +13,3 @@ class Menu extends DaoBase
         array_push($this->low_enc, Tables::ID, Tables::NAME );
     }
 }
-{
-
-}
