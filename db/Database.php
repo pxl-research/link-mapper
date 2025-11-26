@@ -41,7 +41,6 @@ class Database
         $sql .= ' ON DUPLICATE KEY UPDATE ';
         $sql .= $update;
 
-//        echo $sql;
         $result = $this->db_conn->query($sql);
 
         $id = -1; // error

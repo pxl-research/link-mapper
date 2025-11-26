@@ -16,6 +16,7 @@ class Tables
     // columns in categories / menus table
     const ID = 'id';
     const NAME = 'name';
+    const ICON = 'icon';
 
     // columns in menu_links table
     const MENU_ID = 'menu_id';

@@ -10,7 +10,7 @@ class Category extends DaoBase
 {
     public function __construct()
     {
-        array_push($this->low_enc, Tables::ID);
+        array_push($this->low_enc, Tables::ID, Tables::ICON);
         array_push($this->high_enc, Tables::NAME);
     }
 }

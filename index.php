@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Edit link Mapping</title>
+    <title>PXL Link Mapping</title>
+
     <!-- https://milligram.io/ -->
     <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Roboto:300,300italic,700,700italic">
     <link rel="stylesheet" href="//cdn.rawgit.com/necolas/normalize.css/master/normalize.css">
@@ -12,6 +13,7 @@
         body {
             margin: 20px;
         }
+
         .content {
             width: 500px;
             margin: auto;
@@ -25,6 +27,7 @@
             margin-bottom: 30px;
         }
     </style>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/all.css" integrity="sha384-3AB7yXWz4OeoZcPbieVW64vVXEwADiYyAEhwilzWsLw+9FgqpyjjStpPnpBO8o8S" crossorigin="anonymous">
 </head>
 <body>
 <div class="content">
@@ -93,6 +96,11 @@
             include_once('editform.php');
         }
     } else { // display info
+        $categories = $dal->get(Category::class, Tables::T_CATEGORIES);
+        $catMap = array();
+        foreach ($categories as $category) {
+            $catMap[$category->{Tables::ID}] = $category;
+        }
 
         echo '<ul>' . PHP_EOL;
         for ($l = 0; $l < count($linksets); $l++) {
@@ -101,6 +109,17 @@
 
                 $html = '<li>';
                 $html .= '<a href="' . $link->{Tables::LINK_URI} . '">';
+
+                // TODO: add category icon
+                $cat_id = $link->{Tables::CATEGORY_ID};
+                if (isset($cat_id) && !empty($cat_id)) {
+                    $category = $catMap[$cat_id];
+                    $catName = $category->{Tables::NAME};
+                    $catIcon = $category->{Tables::ICON};
+                    if (!empty($catName)) {
+                        $html .= ' <i class="'. $catIcon .'" title="' . $catName . '">&nbsp;</i>';
+                    }
+                }
 
                 $title = $link->{Tables::TITLE};
                 if (!empty($title)) {
